@@ -1,0 +1,38 @@
+Cuando se tiene una data con muchas variables (features), se hace difícil visualizarlos, analizarlos o entrenar modelos sin caer en el problema de la maldición de la dimensionalidad
+
+Los valores se vuelven mas dispersos
+Aumenta el costo computacional
+Muchos atributos pueden ser redundantes o irrelevantes
+
+El objetivo es transformar el conjunto de datos original de n dimensiones en un nuevo espacio de k dimensiones (con k<n) preservando la mayor cantidad posible de información (varianza o estructura)
+
+
+PCA (Análisis de Componentes Principales)
+
+PCA busca encontrar nuevas variables (componentes principales) que sean combinaciones lineales de las variables originales, de modo que:
+Cada componente captura la máxima varianza posible. Los componentes son ortogonales (independientes) entre sí
+
+Los pasos matemáticos de PCA son:
+Estandarizar los datos
+Calcular la matriz de covarianza
+Calcular autovalores y autovectores
+Ordenar los componentes
+Proyectar los datos al nuevo espacio
+
+Cada componente ppal representa una combinación lineal de las variables originales
+El primer componente (PC1) explica la mayor parte de la variabilidad, el segundo (PC2) la siguiente mayor, y así sucesivamente
+
+t_SNE (t-Distributed Stochastic Neighbor Embedding)
+
+A diferencia de PCA (lineal), t-SNE es una técnica no lineal, diseñada para visualizar datos de alta dimensionalidad (por ejemplo, 50D, 100D) en espacio de 2D o 3D preservando la estructura local (vecinos más cercanos)
+
+Los pasos son:
+Calcular las similitudes en alta dimensionalidad
+Iniciar puntos en baja dimensión y_i (2d o 3D) al azar
+Calcular las similitudes en baja dimensión (usando distribución t de student)
+Minimizar la divergencia de kullback-Leibler (KL). Se utiliza gradiente descendente
+
+Parámetros importantes
+Perplexity: controla el equilibrio entre la estructura local y global (típicamente entre 5 y 50)
+Learning rate: afecta la velocidad de convergencia
+n_iter: número de iteraciones de optimización.

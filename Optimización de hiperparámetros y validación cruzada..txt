@@ -1,0 +1,129 @@
+Optimización de hiperparámetros y validación cruzada.
+
+Este tema es clave en machine learning profesional porque determina qué tan bien generaliza tu modelo.
+Vamos a desarrollar la teoría completa de Optimización de Hiperparámetros y Validación Cruzada, con fórmulas, esquemas conceptuales y ejemplos aplicados (sin código todavía).
+
+🎯 1️⃣ ¿Qué son los hiperparámetros?
+
+Los hiperparámetros son parámetros ajustados antes del entrenamiento y no se aprenden automáticamente.
+Afectan directamente la capacidad, velocidad y rendimiento del modelo.
+
+Ejemplos:
+| Modelo            | Hiperparámetro                         | Significado                             |
+| ----------------- | -------------------------------------- | --------------------------------------- |
+| Árbol de decisión | `max_depth`, `min_samples_split`       | Controlan la complejidad                |
+| KNN               | `k`                                    | Número de vecinos                       |
+| SVM               | `C`, `kernel`, `gamma`                 | Regularización y forma del hiperplano   |
+| Red neuronal      | `n_layers`, `neurons`, `learning_rate` | Arquitectura y velocidad de aprendizaje |
+
+
+
+| Tipo               | Se aprende automáticamente | Ejemplo                                    |
+| ------------------ | -------------------------- | ------------------------------------------ |
+| **Parámetro**      | ✅ Sí                       | Pesos ( w ), sesgos ( b )                  |
+| **Hiperparámetro** | ❌ No                       | Profundidad del árbol, tasa de aprendizaje |
+
+
+🔁 3️⃣ Validación Cruzada (Cross-Validation)
+¿Por qué no basta con un solo “train/test split”?
+
+Porque una sola división puede dar un resultado dependiente del azar.
+La validación cruzada reduce esa varianza al promediar resultados de varios splits.
+
+📘 K-Fold Cross Validation
+
+Divide los datos en K subconjuntos (folds).
+Cada vez se entrena con K–1 folds y se valida con el fold restante.
+
+Ventajas:
+
+Usa mejor los datos (cada punto se usa para entrenar y validar).
+Menos sesgo en la estimación del rendimiento.
+
+| Tipo                      | Descripción                                  | Cuándo usar         |
+| ------------------------- | -------------------------------------------- | ------------------- |
+| **Stratified K-Fold**     | Mantiene proporciones de clases (balanceado) | Clasificación       |
+| **Leave-One-Out (LOOCV)** | Cada observación es un fold                  | Dataset muy pequeño |
+| **TimeSeriesSplit**       | Respeta el orden temporal                    | Series de tiempo    |
+
+
+🔧 4️⃣ Optimización de Hiperparámetros
+
+Consiste en buscar la combinación óptima de hiperparámetros que maximiza el desempeño del modelo según una métrica (ej. accuracy, RMSE, F1-score).
+
+🔹 4.1 Grid Search (Búsqueda Exhaustiva)
+
+Prueba todas las combinaciones posibles dentro de una rejilla predefinida:
+param_grid = {
+  "n_neighbors": [3, 5, 7, 9],
+  "weights": ["uniform", "distance"]
+}
+Ventaja: simple.
+Desventaja: costoso si hay muchas combinaciones.
+
+🔹 4.2 Random Search
+
+Selecciona combinaciones aleatorias dentro de los rangos definidos.
+
+Ventajas:
+Mucho más eficiente que Grid Search.
+A menudo encuentra buenas combinaciones más rápido (especialmente si solo algunos hiperparámetros importan mucho)
+
+
+🔹 4.3 Bayesian Optimization
+
+Modelo probabilístico del espacio de búsqueda: usa funciones de adquisición para decidir qué combinaciones probar.
+Equilibra exploración (probar regiones nuevas) y explotación (probar donde hay buen desempeño).
+
+Pasos:
+Entrena un modelo probabilístico (ej. Gaussian Process) que predice el rendimiento esperado.
+Elige el siguiente conjunto de hiperparámetros maximizando la función de adquisición.
+Actualiza el modelo y repite.
+
+Ventajas:
+Menos iteraciones para alcanzar resultados óptimos.
+Ideal para modelos costosos (redes profundas, boosting).
+
+Librerías:
+scikit-optimize (skopt)
+optuna
+hyperopt
+
+
+🧮 5️⃣ Validación anidada (Nested Cross Validation)
+
+Cuando ajustas hiperparámetros y luego evalúas el modelo final, necesitas evitar el sobreajuste al conjunto de validación.
+Para eso se usa una validación cruzada doble:
+
+Outer loop: Evalúa generalización (test externo)
+Inner loop: Optimiza hiperparámetros (validación interna)
+
+Ventaja: estimación honesta del rendimiento real del modelo optimizado.
+
+
+📈 6️⃣ Métricas usadas en optimización
+
+Depende del objetivo del modelo:
+
+| Tarea                   | Métrica común               |
+| ----------------------- | --------------------------- |
+| Clasificación binaria   | Accuracy, F1, ROC-AUC       |
+| Multiclase              | Macro F1, Balanced Accuracy |
+| Regresión               | RMSE, MAE, R²               |
+| Ranking / Recomendación | Precision@K, MAP, NDCG      |
+
+
+🔍 7️⃣ Buenas prácticas
+
+✅ Escalar datos dentro del pipeline, no fuera.
+✅ Usar cross_val_score o GridSearchCV en scikit-learn.
+✅ Evitar “data leakage” (datos del test en el entrenamiento).
+✅ Repetir validaciones con diferentes semillas para robustez.
+✅ Guardar resultados de cada combinación (útil para análisis posterior).
+✅ En deep learning, usar Early Stopping y learning rate scheduling como forma de optimización dinámica.
+
+🧠 8️⃣ Idea intuitiva
+
+“La optimización de hiperparámetros es como ajustar los mandos de una consola:
+quieres encontrar la combinación que produce el sonido perfecto,
+pero sin probar todas las combinaciones posibles.”

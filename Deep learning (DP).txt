@@ -1,0 +1,20 @@
+Deep learning (DP)
+
+es una rama del marchine learning (ML) basada en el uso de redes neuronales artificiales con muchas capas ocultas (de ahí el termino profundo). Mientras que en el ML clásico los modelos aprenden relaciones simples (lineales o no lineales) entre variables el DL aprende representaciones jerárquicas de los datos:
+
+Las primeras capas capturan patrones simples (bordes sonidos básicos)
+Las capas profundas combinan esas representaciones para aprender conceptos más complejos (formas, palabras, rostros, etc)
+
+Una red neuronal profunda se compone de 
+
+Capa de entrada: recibes los datos (X)
+Capas ocultas: procesan la información aprendiendo características (cpas con activación ReLu
+capas de salida: genera la predicción final (sofmax para clasificación lineal para regresión)
+
+
+frameworks ppales
+
+TensorFlow (con Keras)
+PyTorch
+
+Entrada → [Capa densa 1] → [ReLU] → [Capa densa 2] → [ReLU] → [Softmax] → Salida

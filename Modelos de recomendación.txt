@@ -1,0 +1,87 @@
+1 — Panorama rápido: ¿qué son los sistemas de recomendación?
+
+Sistemas que predicen qué items (películas, productos, artículos) interesan a un usuario, usando datos históricos y/o contenido.
+
+Principales objetivos:
+
+Aumentar engagement (clics, compras).
+
+Personalizar la experiencia.
+
+Descubrir items relevantes.
+
+2 — Tipos principales
+
+Filtrado colaborativo (Collaborative Filtering)
+
+User-based: recomienda items que usuarios similares vieron/compraron.
+
+Item-based: recomienda items similares a los que el usuario ya interactuó.
+
+Ventaja: no requiere metadatos de items.
+
+Desventaja: cold-start, escalabilidad en tablas densas.
+
+Modelos basados en contenido (Content-Based)
+
+Recomienda items con características similares a lo que el usuario ya consumió (TF-IDF, embeddings).
+
+Ventaja: funciona con items nuevos (si tienen features).
+
+Desventaja: poca diversidad, sobreajuste a preferencias pasadas.
+
+Factorización matricial / Modelos latentes
+
+SVD, FunkSVD, ALS: descomponen la matriz usuario-item en factores latentes.
+
+Muy efectivos para grandes datasets con ratings.
+
+Modelos para feedback implícito
+
+Cuando no hay ratings explícitos: clicks, vistas, compras.
+
+Algoritmos: ALS (con ponderación), Bayesian Personalized Ranking (BPR), implicit MF.
+
+Modelos híbridos
+
+Combinan lo anterior (ej. inicializar factorización con features de items o mezclar CF + contenido).
+
+Deep learning / Embeddings
+
+Autoencoders, NN para MF, Word2Vec adaptado a secuencias de items, Transformers para sesiones.
+
+3 — Métricas de evaluación (según problema)
+
+Regresión / ratings explícitos: RMSE, MAE.
+
+Ranking / top-K: Precision@K, Recall@K, MAP@K, NDCG@K (importante: orden y posición).
+
+A/B tests: CTR, conversión, revenue — métricas de producción.
+
+Notas: para top-K normalmente se evalúa por usuarios y se promedia; también se debe hacer split temporal (train/test por tiempo) cuando existe dependencia temporal.
+
+4 — Problemas y soluciones prácticas
+
+Cold-start usuario: pedir onboarding (preguntas), usar contenido demográfico o popularidad.
+
+Cold-start item: usar features (descripciones, categorías) y contenido.
+
+Escalabilidad: usar indexación ANN (Faiss, Annoy), modelos distribuidos (Spark ALS), hashing.
+
+Sesiones / secuencia: modelos basados en sesiones (RNN, GRU4Rec, Transformers).
+
+Bias de popularidad: normalizar por exposición; usar re-rankings.
+
+5 — Algoritmos populares (resumen rápido)
+
+k-NN (item/user): simple, interpretable.
+
+Matrix Factorization (SVD, FunkSVD): clásico para ratings.
+
+ALS (Alternating Least Squares): buen rendimiento para datos implícitos, escalable (Spark / implicit).
+
+BPR: optimiza ranking (pairwise) para implicit feedback.
+
+LightFM: híbrido que soporta implicit + contenido.
+
+Modelos deep (Autoencoders, Neural CF, Transformers): potentes para patrones complejos.
